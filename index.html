@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PINO — Bluetooth Controller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotate">Putar perangkat ke mode landscape untuk pengalaman terbaik ↻</div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ LOGIN / SIGN UP ============ -->
+<section class="screen" id="s-auth" aria-label="Log In / Sign Up">
+  <div class="card frame-big"></div>
+  <div class="panel frame-in"></div>
+  <div class="pill" id="auth-pill">Log In / Sign Up</div>
+
+  <div class="pino bob" id="auth-pino" style="left:271px;top:302px;width:190px;height:194px"></div>
+  <svg class="abs" style="left:477px;top:228px" width="92" height="84" viewBox="0 0 92 84"><g transform="rotate(-8 46 40)"><path d="M16 6h56a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H58l-10 18-6-18H16A12 12 0 0 1 4 50V18A12 12 0 0 1 16 6z" fill="#fff"/></g><path d="M38 28c0-6 5-9 10-8s9 5 5 10-8 5-8 10" fill="none" stroke="#dfe2f0" stroke-width="6" stroke-linecap="round" transform="rotate(-8 46 40)"/><circle cx="43" cy="55" r="3.4" fill="#dfe2f0" transform="rotate(-8 46 40)"/></svg>
+  <div class="say" id="auth-say" style="left:120px;top:536px;font-size:41px">“Hey are you new here?”</div>
+
+  <div class="authcard"></div>
+  <div class="abs" id="auth-title" style="left:741px;top:287px;font-weight:600;font-size:42px">Login</div>
+  <label class="fieldlabel" for="in-email" style="left:752px;top:370px">Email</label>
+  <input class="fieldin" id="in-email" type="email" autocomplete="username" placeholder="Ex: hakamsigma@gmail.com" style="left:738px;top:399px">
+  <label class="fieldlabel" for="in-pass" style="left:752px;top:479px">Password</label>
+  <input class="fieldin" id="in-pass" type="password" autocomplete="current-password" placeholder="Ex: akuanakkampung" style="left:738px;top:508px">
+  <div class="authmsg" id="auth-msg" role="alert"></div>
+  <button class="linkbtn" id="auth-switch" style="left:808px;top:617px;width:364px">New here? Sign in</button>
+  <button class="soft" id="auth-continue" style="left:805px;top:707px;width:348px;height:40px;opacity:0;pointer-events:none;transform:translateY(8px)">Continue</button>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="screen" id="s-dash" aria-label="Bluetooth Controller">
+  <div class="card" style="left:24px;top:12px;width:1391px;height:873px;border-radius:30px"></div>
+  <div class="panel" style="left:48px;top:27px;width:1347px;height:818px;border-radius:22px"></div>
+
+  <!-- movement tile -->
+  <div class="dark" id="tile-move" style="left:88px;top:57px;width:361px;height:231px">
+    <span class="tag" style="left:114px;top:176px;width:132px;text-align:center;font-size:15px">MOVEMENT</span>
+    <span style="left:117px;top:95px;font-size:22px;color:#fff;opacity:.9;font-weight:600">‹</span>
+    <span style="left:257px;top:95px;font-size:22px;color:#fff;opacity:.9;font-weight:600">›</span>
+    <svg id="move-ico" style="left:130px;top:55px;width:100px;height:100px;transition:transform .25s" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 22H72a14 14 0 0 1 0 28H30a14 14 0 0 0 0 28H74"/><path d="M38 8 24 22l14 14"/><path d="M62 64 76 78 62 92"/>
+    </svg>
+    <i id="move-dot" style="left:178px;top:213px;width:11px;height:11px;border-radius:50%;background:#fff;transition:all .2s"></i>
+  </div>
+
+  <!-- Pino tile -->
+  <div class="dark" id="tile-pino" style="left:988px;top:47px;width:361px;height:231px">
+    <div class="pino" id="dash-pino" style="left:138px;top:64px;width:92px;height:92px;box-shadow:0 4px 12px rgba(0,0,0,.3)"></div>
+    <svg id="wave" style="left:231px;top:72px;width:36px;height:36px;transform-origin:50% 90%;animation:wave 2.2s ease-in-out infinite" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-hand-open"/></svg>
+    <span class="tag" style="left:0;width:365px;top:178px;text-align:center;font-weight:500;font-size:15px" id="pino-label">Pino</span>
+  </div>
+
+  <!-- center card -->
+  <div class="card" style="left:500px;top:-60px;width:403px;height:522px;border-radius:0 0 80px 80px;box-shadow:0 22px 24px -6px rgba(70,80,110,.35)"></div>
+  <button class="pwr off" id="pwr" aria-label="Status Bluetooth"><svg viewBox="0 0 64 64"><path d="M20 15a24 24 0 1 0 24 0"/><path d="M32 6v26"/></svg></button>
+  <div class="statustext" id="status">STATUS : TERPUTUS</div>
+
+  <div class="dark tile-terminal" id="tile-term" style="left:534px;top:217px;width:343px;height:220px">
+    <svg class="carico" style="left:128px;top:82px;width:86px;height:68px" viewBox="0 0 86 68" fill="#fff"><path d="M19 12C21 5 26 2 32 2h22c6 0 11 3 13 10l5 14c4 1 7 4 7 9v14c0 3-2 5-5 5h-6a7 7 0 0 1-14 0H32a7 7 0 0 1-14 0h-6c-3 0-5-2-5-5V35c0-5 3-8 7-9zm8 4-4 11h40l-4-11zM16 37a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm54 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM32 40h22v5H32z" fill-rule="evenodd"/></svg>
+    <div id="termlog"></div>
+    <span class="tag" style="left:32px;top:187px;font-size:14px">TERMINAL</span>
+    <button id="term-clear" type="button" aria-label="Bersihkan log" title="Bersihkan log">✕</button>
+    <form id="cmd-form" autocomplete="off"><input id="cmd-in" type="text" placeholder="Type a command…" aria-label="Terminal command" maxlength="60"><button type="submit" aria-label="Send">➤</button></form>
+  </div>
+
+  <div class="title">Bluetooth<br>Controller</div>
+  <button class="soft" id="btn-logout" style="left:545px;top:651px;width:349px;height:40px">Log Out</button>
+  <button class="soft" id="btn-bt" style="left:545px;top:707px;width:349px;height:40px">Connect To Bluetooth</button>
+  <button class="soft" id="btn-guide" style="left:545px;top:766px;width:349px;height:40px">Guidebook</button>
+
+  <!-- D-pad -->
+  <div class="panel" style="left:79px;top:331px;width:379px;height:484px;border-radius:78px;background:linear-gradient(180deg,#fff 0%,#e9ebf5 40%,#d3dde9 100%)"></div>
+  <div class="dpadring"></div>
+  <button class="round" data-cmd="F" id="b-up"    style="left:221px;top:414px;width:90px;height:90px" aria-label="Maju"><svg viewBox="0 0 24 24"><path d="M12 5 21 19H3z"/></svg></button>
+  <button class="round" data-cmd="L" id="b-left"  style="left:119px;top:524px;width:90px;height:90px" aria-label="Kiri"><svg viewBox="0 0 24 24"><path d="M5 12 19 3v18z"/></svg></button>
+  <button class="round" data-cmd="R" id="b-right" style="left:332px;top:525px;width:90px;height:90px" aria-label="Kanan"><svg viewBox="0 0 24 24"><path d="M19 12 5 3v18z"/></svg></button>
+  <button class="round" data-cmd="B" id="b-down"  style="left:226px;top:627px;width:90px;height:90px" aria-label="Mundur"><svg viewBox="0 0 24 24"><path d="M12 19 3 5h18z"/></svg></button>
+  <button class="stopbtn" id="b-stop" aria-label="Stop">STOP</button>
+
+  <!-- Joystick -->
+  <div class="panel" style="left:973px;top:331px;width:379px;height:484px;border-radius:78px;background:linear-gradient(180deg,#fff 0%,#e9ebf5 40%,#d3dde9 100%)"></div>
+  <div class="joy" id="joy" style="left:1047px;top:445px" aria-label="Joystick" role="application">
+    <i class="jt jt-u"></i><i class="jt jt-d"></i><i class="jt jt-l"></i><i class="jt jt-r"></i>
+    <div class="knob" id="knob"></div>
+  </div>
+  <div class="abs" id="joy-label" style="left:973px;width:379px;top:722px;text-align:center;font-weight:600;font-size:20px">Joystick</div>
+
+  <div id="toast"></div>
+</section>
+
+<!-- ============ GUIDEBOOK ============ -->
+<section class="screen" id="s-guide" aria-label="Guidebook">
+  <div class="card frame-big"></div>
+  <div class="panel frame-in"></div>
+  <div class="pill">Guidebook</div>
+
+  <div class="pages" id="gb-pages">
+    <div class="on" data-p="0">
+      <div class="gb-sub" style="left:245px;top:240px;font-size:30px">Pino</div>
+      <div class="pino line" style="left:191px;top:308px;width:153px;height:155px" data-pino></div>
+      <svg class="abs" style="left:358px;top:330px;width:92px;height:92px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clap"/></svg>
+      <div class="gb-quote" style="left:207px;top:524px">“This is for moving your robot”</div>
+      <div class="gb-sub" style="left:782px;top:207px">Ex: Going Down, UP , Left ,etc.</div>
+      <div class="gb-panel"></div>
+      <div class="abs" style="left:830px;top:384px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,.8)"></div>
+      <div class="round" style="left:896px;top:341px;width:90px;height:90px"><svg viewBox="0 0 24 24"><path d="M12 5 21 19H3z"/></svg></div>
+      <div class="round" style="left:794px;top:451px;width:90px;height:90px"><svg viewBox="0 0 24 24"><path d="M5 12 19 3v18z"/></svg></div>
+      <div class="round" style="left:1007px;top:452px;width:90px;height:90px"><svg viewBox="0 0 24 24"><path d="M19 12 5 3v18z"/></svg></div>
+      <div class="round" style="left:901px;top:555px;width:90px;height:90px"><svg viewBox="0 0 24 24"><path d="M12 19 3 5h18z"/></svg></div>
+      <div class="abs" style="left:906px;top:461px;width:78px;height:78px;border-radius:16px;background:#000;border:3px solid #fff;color:#fff;font:500 25px var(--font);display:flex;align-items:center;justify-content:center">STOP</div>
+    </div>
+    <div data-p="1">
+      <div class="gb-sub" style="left:245px;top:240px;font-size:30px">Pino</div>
+      <div class="pino line" style="left:191px;top:308px;width:153px;height:155px" data-pino></div>
+      <svg class="abs" style="left:358px;top:330px;width:92px;height:92px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clap"/></svg>
+      <div class="gb-quote" style="left:207px;top:524px">“This is for driving with a joystick”</div>
+      <div class="gb-sub" style="left:790px;top:216px">Ex: Drag the stick to any direction</div>
+      <div class="gb-panel"></div>
+      <div class="joy" style="left:829px;top:385px"><i class="jt jt-u"></i><i class="jt jt-d"></i><i class="jt jt-l"></i><i class="jt jt-r"></i><div class="knob"></div></div>
+    </div>
+    <div data-p="2">
+      <div class="gb-sub" style="left:0;width:1484px;text-align:center;top:198px;font-size:32px">Pino</div>
+      <div class="pino line" style="left:658px;top:267px;width:153px;height:155px" data-pino></div>
+      <svg class="abs" style="left:822px;top:288px;width:92px;height:92px" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clap"/></svg>
+      <div class="gb-quote" style="left:0;width:1464px;text-align:center;top:486px;font-size:31px">“Yey! you finished it!”</div>
+    </div>
+  </div>
+  <button class="soft" id="gb-back" style="left:176px;top:703px;width:117px;height:39px;font-size:16px">&lt;&nbsp; Go Back</button>
+  <button class="soft" id="gb-next" style="left:1160px;top:703px;width:118px;height:39px;font-size:16px">Next &nbsp;&gt;</button>
+</section>
+
+<!-- ============ LOGOUT ============ -->
+<section class="screen" id="s-logout" aria-label="Log out">
+  <div class="card frame-big"></div>
+  <div class="panel frame-in"></div>
+  <div class="pill">Log out</div>
+  <div class="pino bob" style="left:657px;top:213px;width:138px;height:140px" data-pino="surprised"></div>
+  <svg class="abs" style="left:780px;top:172px" width="82" height="76" viewBox="0 0 92 84"><g transform="rotate(-8 46 40)"><path d="M16 6h56a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H58l-10 18-6-18H16A12 12 0 0 1 4 50V18A12 12 0 0 1 16 6z" fill="#fff"/></g><path d="M38 28c0-6 5-9 10-8s9 5 5 10-8 5-8 10" fill="none" stroke="#dfe2f0" stroke-width="6" stroke-linecap="round" transform="rotate(-8 46 40)"/><circle cx="43" cy="55" r="3.4" fill="#dfe2f0" transform="rotate(-8 46 40)"/></svg>
+  <button class="soft" id="lo-yes" style="left:589px;top:420px;width:102px;height:48px;font-size:20px;border-radius:18px">Yes</button>
+  <button class="soft" id="lo-no" style="left:765px;top:419px;width:102px;height:48px;font-size:20px;border-radius:18px">No</button>
+  <div class="gb-quote" style="left:0;width:1456px;text-align:center;top:500px;font-size:31px">“Hey are you sure you wanna log out?”</div>
+  <button class="soft" id="lo-back" style="left:176px;top:703px;width:117px;height:39px">&lt;&nbsp; Go Back</button>
+</section>
+
+</div></div>
+
+<!-- ============ SVG symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- open hand outline (stroke-based) -->
+    <g id="i-hand-open">
+      <path d="M22 34V14a4 4 0 0 1 8 0v16"/><path d="M30 28V9a4 4 0 0 1 8 0v19"/><path d="M38 28V12a4 4 0 0 1 8 0v22"/><path d="M46 24a4 4 0 0 1 8 0v18c0 10-6 18-17 18h-4c-8 0-12-4-16-10L10 38a4 4 0 0 1 7-4l5 6"/>
+    </g>
+    <g id="i-clap"><g transform="rotate(-18 32 36)"><use href="#i-hand-open"/></g><path d="M46 6l-2 7M55 12l-6 4M58 22h-7"/></g>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+</svg>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
